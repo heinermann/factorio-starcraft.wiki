@@ -35,3 +35,42 @@ The Starcraft Unit Size Type vs Factorio damage resistance table is as follows:
 |Large|0%|0%|75%|75%|0%|0%|0%|
 
 Granted independent size units will not take the correct damage as in Starcraft, but its behaviour was limited to Use Map Settings maps anyway and there's argument for this inconsistency be overlooked.
+
+## Unit Prototype Flags and Properties
+
+|Starcraft Property|Factorio Equivalent|Notes|
+|------------------|-------------------|-----|
+|Mine-safe (hovering)|`has_belt_immunity` or no water-tile/object-layer collision|Units that are minesafe should be given belt immunity as well.|
+|Flyer/Flying|`collision_mask = nil`|Factorio doesn't actually have a concept of air vs ground units so some guesses need to be made.|
+|Hero|N/A||
+|Regenerate|`healing_per_tick = 0.0062`|Zerg health regen happens at 1/64 per frame, Starcraft runs at 42ms/f while Factorio runs at 60f/s (16.666...ms/f). 42ms/f / 16.666...ms/f = 2.52 factorio frames/starcraft frame, so Zerg health regen should happen at (1/64)/2.52 = ~0.0062 per tick.|
+|Spellcaster||Undecided.|
+|Permanently Cloaked||Custom.|
+|Invincible|`destructible = false`||
+|Organic|`breaths-air` flag|Needs thought.|
+|Mechanical|Does not have the `not-repairable` flag|Needs thought, since non-terran mech units are also not repairable.|
+|Robotic|Does not have the `not-repairable` and `breaths-air` flags|Needs thought.|
+|Detector|`type = "radar"`|Radars should automatically detect nearby cloaked units as there is otherwise no such mechanism in Factorio.
+|Subunit||Internal mechanism|
+|Resource Container|`type = "resource"`||
+|Resource Depot||Starcraft-specific mechanic|
+|Worker|||
+|Requires Psi||(Needs to be in-range of Pylons), maybe a power mechanic? Otherwise something else.|
+|Requires Creep||Only placable on creep tiles|
+|Two Units in One Egg|||
+|Single Entity||Not sure|
+|Burrowable|||
+|Cloakable|||
+|Battle Reactions|||
+|Full Auto Attack|||
+|Building||TODO|
+|Addon||TODO|
+|Flying Building|||
+|Use Medium Overlays||Not sure if applicable|
+|Use Large Overlays||Not sure if applicable|
+|Ignore Supply Check||Internal|
+|Produces Units|||
+|Animated Overlay|||
+|Carryable||Has an `item` and can go into the inventory.|
+|Unselectable|`selectable_in_game = false`||
+
