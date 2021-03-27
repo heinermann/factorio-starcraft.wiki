@@ -74,3 +74,5 @@ Granted independent size units will not take the correct damage as in Starcraft,
 |Carryable||Has an `item` and can go into the inventory.|
 |Unselectable|`selectable_in_game = false`||
 
+## Tiles and Scale
+The Factorio character is roughly the same proportions and graphically very similar to the Terran Civilian. In factorio the character takes about 1 full tile of space. The Civilian in Starcraft takes about half a tile. Using this as a reference, Starcraft units will use 2x the tiles. I.e. the mineral field is 2x1, in Factorio it should be 4x2, a pylon should be 4x4 tiles (larger than the electric mining drill), etc.
