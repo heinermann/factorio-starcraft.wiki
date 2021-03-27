@@ -34,3 +34,4 @@ The Starcraft Unit Size Type vs Factorio damage resistance table is as follows:
 |Medium|25%|25%|50%|50%|0%|0%|0%|
 |Large|0%|0%|75%|75%|0%|0%|0%|
 
+Granted independent size units will not take the correct damage as in Starcraft, but its behaviour was limited to Use Map Settings maps anyway and there's argument for this inconsistency be overlooked.
