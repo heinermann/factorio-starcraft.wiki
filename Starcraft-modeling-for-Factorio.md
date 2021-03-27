@@ -1,0 +1,36 @@
+In order to operate in Factorio, some liberties were taken to allow dynamic interactions between Starcraft and Factorio mechanics while retaining the same Starcraft to Starcraft behaviours.
+
+## Damage Types
+
+Starcraft has a [damage type vs unit size type relationship](https://liquipedia.net/starcraft/Damage) that apply damage reduction to certain damage types against certain size types. The damage *resistance* table for Starcraft is as follows. A minimum of 0.5 damage is always given.
+
+|Unit Size|Independent|Explosive|Concussive|Normal|Ignore Armour|
+|---------|-----------|---------|----------|------|-------------|
+|Independent|100%|100%|100%|100%|100%|
+|Small|100%|50%|0%|0%|0%|
+|Medium|100%|25%|50%|0%|0%|
+|Large|100%|0%|75%|0%|0%|
+
+[Factorio damage types](https://wiki.factorio.com/Damage#Damage_types) are different but can be mapped to Starcraft damage types with resistances applied to have similar behaviour to Starcraft (granted we may need special logic for min damage and shields).
+
+The mapping and reasons for mapping are as follows:
+
+|Starcraft Type|Factorio Types|Starcraft Perspective|Factorio Perspective|
+|--------------|--------------|---------------------|--------------------|
+|Independent, Ignore Armour|N/A|There isn't really an equivalent in Factorio to these special types.||
+|Explosive|Explosion, Acid|Corrosive Acid from Devourers deals explosive damage.|Spitters and Worms deal acid damage which are comparable to Hydralisks and Sunken Colonies (which deal explosive damage), so the damage type/unit size relationship is consistent with spitters vs Starcraft units. Grenades and rockets deal explosive which are comparable to Starcraft's rockets, spider mines, and siege tanks.|
+|Concussive|Impact, Fire|Ghosts and other units deal concussive damage and the only other available physical attribute that made sense was Impact damage. Firebats and wall traps are the only units in Starcraft that use Fire.|Treating Fire as concussive means the Factorio flamethrower will classify as the same damage type as the Firebat. The larger Factorio units typically have higher impact resistance than physical resistance, for example locomotives and tanks have 60% and 80% resistance respectively which is close to Starcraft's Large type relationship. Unfortunately biters/behemoths don't have these. Some structures have impact+fire resistance as well which doesn't quite match up with Starcraft but it's closer than not having the relationship.|
+|Normal|Physical, Laser, Electric|Most normal attacks include lasers, beams, and melee damage which can easily fall under laser, electric, and physical respectively.||
+|N/A|Poison|Irradiate against organic units only. Irradiate being a poison attack means Factorio structures, robots, and vehicles won't get damaged.|Structures/robots/vehicles are immune to poison in Factorio. This means Starcraft's structures, vehicles, and robots having poison immunity (irradiate immunity) fits into the Factorio universe.|
+
+While we aren't barred from creating new types, creating relationships with Factorio as described above will allow the Starcraft universe to fit in better. New damage types can be reserved for i.e. Psionic Storm and Feedback.
+
+The Starcraft Unit Size Type vs Factorio damage resistance table is as follows:
+
+|Unit Size|Explosion|Acid|Impact|Fire|Physical|Laser|Electric|
+|---------|---------|----|------|----|--------|-----|--------|
+|Independent|99%|99%|99%|99%|99%|99%|99%|
+|Small|50%|50%|0%|0%|0%|0%|0%|
+|Medium|25%|25%|50%|50%|0%|0%|0%|
+|Large|0%|0%|75%|75%|0%|0%|0%|
+
