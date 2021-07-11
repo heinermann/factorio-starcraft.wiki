@@ -119,7 +119,7 @@ Factorio [Projectiles](https://wiki.factorio.com/Prototype/Projectile) have a lo
 |Consume|Either a melee range projectile that appears on target and ends with a script or fully scripted.|
 |Ensnare|AOE that applies speed debuff stickers.|
 |Parasite|Invisible sticker, not sure what to do with it.|
-|Psionic Storm|Unknown?|
+|Psionic Storm|Unknown? Surface sticker?|
 |Hallucination|Special copies of entities which take more damage and deal none, dying in puff of smoke?|
 |Recall|Teleport entities based on animation.|
 |Stasis|Same as lockdown but with invincibility, not sure how.|
