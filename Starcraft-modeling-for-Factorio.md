@@ -97,9 +97,7 @@ Originally considered Factorio's [Unit](https://wiki.factorio.com/Prototype/Unit
 ## Bullets/Projectiles
 Factorio [Projectiles](https://wiki.factorio.com/Prototype/Projectile) have a lot of configuration options so I think most/all Starcraft weapons can be implemented using the built-in mechanics. Out of the box they support various movement options, shadows, smoke, [actions/triggers](https://wiki.factorio.com/Prototype/Projectile#action), various splash damage types, appear-on-target or projectile, direction deviations, acceleration, turns, and running a script when it starts from a source or hits a target.
 
-I'm not sure how Dark Swarm mechanics can be implemented yet. Presumably we can query projectiles and change their target?
-
-### Abilities and Orders
+## Abilities and Orders
 
 |Ability|Implementation|
 |------------------|------------------|
