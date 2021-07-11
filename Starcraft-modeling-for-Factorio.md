@@ -92,12 +92,44 @@ Liftable structures will need to be replaced with a separate entity entirely.
 Not sure about Bunker behaviour, pylon power, or creep. As a visual enhancement, disabled Protoss structures can lose their glow overlay.
 
 ### Units
-Regular units will all be cars, since it is the only entity prototype which allows precise movement control and the number of facing directions that Starcraft graphics have.
+Originally considered Factorio's [Unit](https://wiki.factorio.com/Prototype/Unit#alternative_attacking_frame_sequence), but this doesn't support the movement behaviour fidelity or weapon switching needed to behave like a Starcraft unit. Regular units will all be cars, since it is the only entity prototype which allows precise movement control with more than 8 facing directions. 
 
 ## Bullets/Projectiles
 Factorio [Projectiles](https://wiki.factorio.com/Prototype/Projectile) have a lot of configuration options so I think most/all Starcraft weapons can be implemented using the built-in mechanics. Out of the box they support various movement options, shadows, smoke, [actions/triggers](https://wiki.factorio.com/Prototype/Projectile#action), various splash damage types, appear-on-target or projectile, direction deviations, acceleration, turns, and running a script when it starts from a source or hits a target.
 
 I'm not sure how Dark Swarm mechanics can be implemented yet. Presumably we can query projectiles and change their target?
 
-### Abilities
-- Disruption web: Maybe keep setting [shooting_target](https://lua-api.factorio.com/latest/LuaEntity.html#LuaEntity.shooting_target) to `nil` for turrets, not sure what to do about players, vehicles, units, or other entities.
+### Abilities and Orders
+
+|Ability|Implementation|
+|------------------|------------------|
+|Stim Pack|Invisible sticker [applied to self](https://forums.factorio.com/viewtopic.php?t=40958) which has a movement speed modifier.|
+|Lockdown|Sticker to kill movement, will need some kind of scripting to disable units/vehicles/characters.|
+|EMP Shockwave|Target action triggering a script which sets all shields, energy, and electricity for all properties, inventories, and equipment grids to 0.|
+|Spider Mine|Spider mines will need to be uniquely scripted entities.|
+|Scanner Sweep|Invisible entity with overlay and time to live timer which reveals any cloaked units (custom logic) in the area.|
+|Siege Mode|Replace the entity as it would in Starcraft.|
+|Defensive Matrix|Sticker with external tracking script? Script could track which entities have defensive matrix points remaining and somehow absorb damage? Largely unclear.|
+|Irradiate|Sticker with damage per tick for poison damage. May need additional scripting for AOE damage.|
+|Yamato Gun|Is a regular projectile.|
+|Cloaking|Replace the entity with one that has a different graphic.|
+|Burrow|Replace entity with unique burrowed version.|
+|Infestation|Teleport to hidden surface with countdown, then replace the Command Center entity.|
+|Spawn Broodling|Projectile, immediately kill target and create two broodlings.|
+|Dark Swarm|Not sure. Can possibly query projectiles and modify their target.|
+|Plague|AOE that applies stickers that deal damage.|
+|Consume|Either a melee range projectile that appears on target and ends with a script or fully scripted.|
+|Ensnare|AOE that applies speed debuff stickers.|
+|Parasite|Invisible sticker, not sure what to do with it.|
+|Psionic Storm|Unknown?|
+|Hallucination|Special copies of entities which take more damage and deal none, dying in puff of smoke?|
+|Recall|Teleport entities based on animation.|
+|Stasis|Same as lockdown but with invincibility, not sure how.|
+|Restoration|Remove all negative stickers on target entity.|
+|Disruption Web|Set [shooting_target](https://lua-api.factorio.com/latest/LuaEntity.html#LuaEntity.shooting_target) to `nil` for turrets every update. Not sure about other entities, maybe unequip weapon somehow?|
+|Mind Control|Change owning force of target unit/vehicle/robot.|
+|Feedback|Get energy amounts from inventories and equipments and deal that in damage.|
+|Optical Flare|Unknown. Invisible sticker for the status.|
+|Maelstrom|Same as lockdown.|
+|Healing|Unknown, maybe direct health modification?|
+|Repair|Possibly use whatever Factorio's repair mechanics do?|
