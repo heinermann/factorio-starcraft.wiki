@@ -91,10 +91,11 @@ Liftable structures will need to be replaced with a separate entity entirely.
 
 Not sure about Bunker behaviour, pylon power, or creep. As a visual enhancement, disabled Protoss structures can lose their glow overlay.
 
-### Bullets/Projectiles
-Factorio [Projectiles](https://wiki.factorio.com/Prototype/Projectile) have a lot of configuration options so I think a majority of Starcraft weapons can be implemented using the built-in mechanics. They support shadows and smoke out of the box.
+### Units
+Regular units will all be cars, since it is the only entity prototype which allows precise movement control and the number of facing directions that Starcraft graphics have.
 
-
+## Bullets/Projectiles
+Factorio [Projectiles](https://wiki.factorio.com/Prototype/Projectile) have a lot of configuration options so I think most/all Starcraft weapons can be implemented using the built-in mechanics. Out of the box they support various movement options, shadows, smoke, [actions/triggers](https://wiki.factorio.com/Prototype/Projectile#action), various splash damage types, appear-on-target or projectile, direction deviations, acceleration, turns, and running a script when it starts from a source or hits a target.
 
 I'm not sure how Dark Swarm mechanics can be implemented yet. Presumably we can query projectiles and change their target?
 
