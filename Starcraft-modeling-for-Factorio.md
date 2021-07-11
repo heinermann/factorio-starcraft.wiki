@@ -76,3 +76,27 @@ Granted independent size units will not take the correct damage as in Starcraft,
 
 ## Tiles and Scale
 The Factorio character is roughly the same proportions and graphically very similar to the Terran Civilian. In factorio the character takes about 1 full tile of space. The Civilian in Starcraft takes about half a tile. Using this as a reference, Starcraft units will use 2x the tiles. I.e. the mineral field is 2x1, in Factorio it should be 4x2, a pylon should be 4x4 tiles (larger than the electric mining drill), etc.
+
+## Unit States and Animations
+Factorio entities don't support masking overlays or playing specific frames. [LuaRendering](https://lua-api.factorio.com/latest/LuaRendering.html) does support sprites with specific animation offset but these are drawn above the specified layer, so they can't really be used for main graphics that other entities can walk behind or in front of.
+
+### Structures
+Some entity types (mainly structures) do support animation variations and [switching between them](https://lua-api.factorio.com/latest/LuaEntity.html#LuaEntity.graphics_variation). Many entities will simply have multiple versions which will be swapped out.
+
+All fixed structures will be a [SimpleEntityWithForce](https://wiki.factorio.com/Prototype/SimpleEntityWithForce). Each of the warping/warpin/constructing/morphing/idle/working/attack building animations can be its own [animation variation](https://wiki.factorio.com/Types/AnimationVariations). Factorio supports dying explosions and building rubble out of the box.
+
+The use of the [Turret prototype](https://wiki.factorio.com/Prototype/Turret) for cannons, sunkens, spores, and turrets needs investigating, but as of right now their behaviours can be entirely scripted (and might need to be).
+
+Liftable structures will need to be replaced with a separate entity entirely.
+
+Not sure about Bunker behaviour, pylon power, or creep. As a visual enhancement, disabled Protoss structures can lose their glow overlay.
+
+### Bullets/Projectiles
+Factorio [Projectiles](https://wiki.factorio.com/Prototype/Projectile) have a lot of configuration options so I think a majority of Starcraft weapons can be implemented using the built-in mechanics. They support shadows and smoke out of the box.
+
+
+
+I'm not sure how Dark Swarm mechanics can be implemented yet. Presumably we can query projectiles and change their target?
+
+### Abilities
+- Disruption web: Maybe keep setting [shooting_target](https://lua-api.factorio.com/latest/LuaEntity.html#LuaEntity.shooting_target) to `nil` for turrets, not sure what to do about players, vehicles, units, or other entities.
