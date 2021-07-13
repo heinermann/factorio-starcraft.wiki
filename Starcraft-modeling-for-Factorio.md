@@ -86,9 +86,9 @@ Some entity types (mainly structures) do support animation variations and [switc
 Most fixed structures will be [SimpleEntityWithForce](https://wiki.factorio.com/Prototype/SimpleEntityWithForce)s. Each of the warping/warpin/constructing/morphing/idle/working/attack building animations can be its own [animation variation](https://wiki.factorio.com/Types/AnimationVariations). It's not clear whether switching animation variations will start playing the animation from the beginning or not, having separate entities for different stages may be better.
 
 Entity clones can be categorized as follows:
-- Zerg: Morph constructing, main structure, morphing
-- Protoss: Warp-in, finished warping, main structure (idle/working)
-- Terran: Constructing, main structure (idle/working), liftoff
+- Zerg: Morph constructing, main structure (idle/attacking), morphing
+- Protoss: Warp-in, finished warping, main structure (idle/working/attacking)
+- Terran: Constructing, main structure (idle/working/attacking), liftoff
 
 Factorio supports dying explosions and building rubble out of the box. Considered [ElectricEnergyInterface](https://wiki.factorio.com/Prototype/ElectricEnergyInterface) for structures with energy or shields but it does not support variations. It's not clear if [Turret](https://wiki.factorio.com/Prototype/Turret) is capable of meeting all the needs of turrets, cannons, sunkens, and spores.
 
