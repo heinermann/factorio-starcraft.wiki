@@ -83,7 +83,14 @@ Factorio entities don't support masking overlays or playing specific frames. [Lu
 ### Structures
 Some entity types (mainly structures) do support animation variations and [switching between them](https://lua-api.factorio.com/latest/LuaEntity.html#LuaEntity.graphics_variation). Many entities will simply have multiple versions which will be swapped out.
 
-Most fixed structures will be a [SimpleEntityWithForce](https://wiki.factorio.com/Prototype/SimpleEntityWithForce). Each of the warping/warpin/constructing/morphing/idle/working/attack building animations can be its own [animation variation](https://wiki.factorio.com/Types/AnimationVariations). Factorio supports dying explosions and building rubble out of the box. Considered [ElectricEnergyInterface](https://wiki.factorio.com/Prototype/ElectricEnergyInterface) for structures with energy or shields but it does not support variations. It's not clear if [Turret](https://wiki.factorio.com/Prototype/Turret) is capable of meeting all the needs of turrets, cannons, sunkens, and spores.
+Most fixed structures will be [SimpleEntityWithForce](https://wiki.factorio.com/Prototype/SimpleEntityWithForce)s. Each of the warping/warpin/constructing/morphing/idle/working/attack building animations can be its own [animation variation](https://wiki.factorio.com/Types/AnimationVariations). It's not clear whether switching animation variations will start playing the animation from the beginning or not, having separate entities for different stages may be better.
+
+Entity clones can be categorized as follows:
+- Zerg: Morph constructing, main structure, morphing
+- Protoss: Warp-in, finished warping, main structure (idle/working)
+- Terran: Constructing, main structure (idle/working), liftoff
+
+Factorio supports dying explosions and building rubble out of the box. Considered [ElectricEnergyInterface](https://wiki.factorio.com/Prototype/ElectricEnergyInterface) for structures with energy or shields but it does not support variations. It's not clear if [Turret](https://wiki.factorio.com/Prototype/Turret) is capable of meeting all the needs of turrets, cannons, sunkens, and spores.
 
 The use of the [Turret prototype](https://wiki.factorio.com/Prototype/Turret) for cannons, sunkens, spores, and turrets needs investigating, but as of right now their behaviours can be entirely scripted (and might need to be).
 
