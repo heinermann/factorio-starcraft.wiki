@@ -83,7 +83,9 @@ Factorio entities don't support masking overlays or playing specific frames. [Lu
 ### Structures
 Some entity types (mainly structures) do support animation variations and [switching between them](https://lua-api.factorio.com/latest/LuaEntity.html#LuaEntity.graphics_variation). Many entities will simply have multiple versions which will be swapped out.
 
-Most fixed structures will be [SimpleEntityWithForce](https://wiki.factorio.com/Prototype/SimpleEntityWithForce)s. Each of the warping/warpin/constructing/morphing/idle/working/attack building animations can be its own [animation variation](https://wiki.factorio.com/Types/AnimationVariations). It's not clear whether switching animation variations will start playing the animation from the beginning or not, having separate entities for different stages may be better.
+Structures which can train, research, and upgrade will be [AssemblingMachine](https://wiki.factorio.com/Prototype/AssemblingMachine)s. This allows them to have separate built-in idle/working anims, use Factorio's built-in system to handle the timing of training units (or researching/upgrading), as well as support vanilla speed beacons (or any modded entity that applies speed).
+
+Other structures will be [SimpleEntityWithForce](https://wiki.factorio.com/Prototype/SimpleEntityWithForce)s. Some anims can be handled with [animation variations](https://wiki.factorio.com/Types/AnimationVariations). It's not clear whether switching animation variations will start playing the animation from the beginning or not though.
 
 Entity clones can be categorized as follows:
 - Zerg: Morph constructing, main structure (idle/attacking), morphing
