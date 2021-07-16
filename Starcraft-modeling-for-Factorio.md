@@ -83,7 +83,7 @@ Factorio entities don't support masking overlays or playing specific frames. [Lu
 ### Structures
 Some entity types (mainly structures) do support animation variations and [switching between them](https://lua-api.factorio.com/latest/LuaEntity.html#LuaEntity.graphics_variation). Many entities will simply have multiple versions which will be swapped out.
 
-Structures which can train, research, and upgrade will be [AssemblingMachine](https://wiki.factorio.com/Prototype/AssemblingMachine)s. This allows them to have separate built-in idle/working anims, use Factorio's built-in system to handle the timing of training units (or researching/upgrading), as well as support vanilla speed beacons (or any modded entity that applies speed).
+~Structures which can train, research, and upgrade will be [AssemblingMachine](https://wiki.factorio.com/Prototype/AssemblingMachine)s. This allows them to have separate built-in idle/working anims, use Factorio's built-in system to handle the timing of training units (or researching/upgrading), as well as support vanilla speed beacons (or any modded entity that applies speed).~ Since there are several bugs with AssemblingMachine capabilities, I must opt for the below instead. #3 in particular ruins the immersive experience and #4 means Zerg Structures cannot be supported by this model.
 
 Other structures will be [SimpleEntityWithForce](https://wiki.factorio.com/Prototype/SimpleEntityWithForce)s. Some anims can be handled with [animation variations](https://wiki.factorio.com/Types/AnimationVariations). It's not clear whether switching animation variations will start playing the animation from the beginning or not though.
 
