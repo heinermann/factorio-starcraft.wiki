@@ -111,7 +111,7 @@ Factorio [Projectiles](https://wiki.factorio.com/Prototype/Projectile) have a lo
 |Ability|Implementation|
 |------------------|------------------|
 |Stim Pack|Invisible sticker [applied to self](https://forums.factorio.com/viewtopic.php?t=40958) which has a movement speed modifier.|
-|Lockdown|Sticker to kill movement, will need some kind of scripting to disable units/vehicles/characters.|
+|Lockdown|Sticker to kill movement, will need some kind of scripting to disable units/vehicles/characters (`entity.active = false`?).|
 |EMP Shockwave|Target action triggering a script which sets all shields, energy, and electricity for all properties, inventories, and equipment grids to 0.|
 |Spider Mine|Spider mines will need to be uniquely scripted entities.|
 |Scanner Sweep|Invisible entity with overlay and time to live timer which reveals any cloaked units (custom logic) in the area.|
@@ -131,7 +131,7 @@ Factorio [Projectiles](https://wiki.factorio.com/Prototype/Projectile) have a lo
 |Psionic Storm|Unknown? Surface sticker?|
 |Hallucination|Special copies of entities which take more damage and deal none, dying in puff of smoke?|
 |Recall|Teleport entities based on animation.|
-|Stasis|Same as lockdown but with invincibility, not sure how.|
+|Stasis|Same as lockdown but with invincibility (`entity.destructible = false`).|
 |Restoration|Remove all negative stickers on target entity.|
 |Disruption Web|Set [shooting_target](https://lua-api.factorio.com/latest/LuaEntity.html#LuaEntity.shooting_target) to `nil` for turrets every update. Not sure about other entities, maybe unequip weapon somehow?|
 |Mind Control|Change owning force of target unit/vehicle/robot.|
