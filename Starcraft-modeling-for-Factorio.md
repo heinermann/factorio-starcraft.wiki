@@ -133,7 +133,7 @@ Factorio [Projectiles](https://wiki.factorio.com/Prototype/Projectile) have a lo
 |Recall|Teleport entities based on animation.|
 |Stasis|Same as lockdown but with invincibility (`entity.destructible = false`).|
 |Restoration|Remove all negative stickers on target entity.|
-|Disruption Web|Set [shooting_target](https://lua-api.factorio.com/latest/LuaEntity.html#LuaEntity.shooting_target) to `nil` for turrets every update. Not sure about other entities, maybe unequip weapon somehow?|
+|Disruption Web|Set [shooting_target](https://lua-api.factorio.com/latest/LuaEntity.html#LuaEntity.shooting_target) to `{}` for turrets every update. Not sure about other entities, maybe unequip weapon somehow?|
 |Mind Control|Change owning force of target unit/vehicle/robot.|
 |Feedback|Get energy amounts from inventories and equipments and deal that in damage.|
 |Optical Flare|Unknown. Invisible sticker for the status.|
