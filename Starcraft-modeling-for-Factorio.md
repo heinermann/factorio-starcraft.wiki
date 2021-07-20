@@ -111,7 +111,7 @@ Factorio [Projectiles](https://wiki.factorio.com/Prototype/Projectile) have a lo
 |Ability|Implementation|
 |------------------|------------------|
 |Stim Pack|Invisible sticker [applied to self](https://forums.factorio.com/viewtopic.php?t=40958) which has a movement speed modifier.|
-|Lockdown|Sticker to kill movement, will need some kind of scripting to disable units/vehicles/characters (`entity.active = false`?).|
+|Lockdown|Sticker with lua that does `entity.active = false` seems most appropriate.|
 |EMP Shockwave|Target action triggering a script which sets all shields, energy, and electricity for all properties, inventories, and equipment grids to 0.|
 |Spider Mine|Spider mines will need to be uniquely scripted entities.|
 |Scanner Sweep|Invisible entity with overlay and time to live timer which reveals any cloaked units (custom logic) in the area.|
@@ -127,16 +127,16 @@ Factorio [Projectiles](https://wiki.factorio.com/Prototype/Projectile) have a lo
 |Plague|AOE that applies stickers that deal damage.|
 |Consume|Either a melee range projectile that appears on target and ends with a script or fully scripted.|
 |Ensnare|AOE that applies speed debuff stickers.|
-|Parasite|Invisible sticker, not sure what to do with it.|
+|Parasite|Not sure what to do with it.|
 |Psionic Storm|Unknown? Surface sticker?|
 |Hallucination|Special copies of entities which take more damage and deal none, dying in puff of smoke?|
 |Recall|Teleport entities based on animation.|
 |Stasis|Same as lockdown but with invincibility (`entity.destructible = false`).|
-|Restoration|Remove all negative stickers on target entity.|
-|Disruption Web|Set [shooting_target](https://lua-api.factorio.com/latest/LuaEntity.html#LuaEntity.shooting_target) to `{}` for turrets every update. For failure cases, disable the turret entirely (might be the better option generally because of other mods). Not sure about movable entities, maybe unequip weapon somehow?|
-|Mind Control|Change owning force of target unit/vehicle/robot.|
-|Feedback|Get energy amounts from inventories and equipments and deal that in damage.|
-|Optical Flare|Unknown. Invisible sticker for the status.|
-|Maelstrom|Same as lockdown.|
+|Restoration|Remove all negative stickers and parasite/blind on target entity.|
+|Disruption Web|Set [shooting_target](https://lua-api.factorio.com/latest/LuaEntity.html#LuaEntity.shooting_target) to `{}` for turrets every update. For failure cases, disable the turret entirely (might be the better option generally because of other mods). Not sure about movable entities, maybe unequip weapons somehow, or remove projectiles created in its vicinity?|
+|Mind Control|Change owning force of target unit/vehicle/robot. Disallow on characters, trains, and probably also the normal robots which require roboports.|
+|Feedback|Get energy amounts from inventories and equipments and deal that in damage (i.e. damage based on battery capacity, may need balancing with energy-to-hp ratio).|
+|Optical Flare|Unknown.|
+|Maelstrom|Same as lockdown but AOE.|
 |Healing|Unknown, maybe direct health modification?|
 |Repair|Possibly use whatever Factorio's repair mechanics do?|
