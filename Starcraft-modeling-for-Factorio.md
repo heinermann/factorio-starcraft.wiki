@@ -17,7 +17,7 @@ The mapping and reasons for mapping are as follows:
 
 |Starcraft Type|Factorio Types|Starcraft Perspective|Factorio Perspective|
 |--------------|--------------|---------------------|--------------------|
-|Independent, Ignore Armour|N/A|There isn't really an equivalent in Factorio to these special types.|We can create new damage types as needed, since they are new they will not be resisted. Example: "psionic" for psionic storm.|
+|Independent, Ignore Armour|N/A|There isn't really an equivalent in Factorio to these special types.|We can create new damage types as needed. Since they are new they will not be resisted. Example: "psionic" for psionic storm.|
 |Explosive|Explosion, Acid|Corrosive Acid from Devourers deals explosive damage.|Spitters and Worms deal acid damage which are comparable to Hydralisks and Sunken Colonies (which deal explosive damage), so the damage type/unit size relationship is consistent with spitters vs Starcraft units. Grenades and rockets deal explosive which are comparable to Starcraft's rockets, spider mines, and siege tanks.|
 |Concussive|Impact, Fire|Ghosts and other units deal concussive damage and the only other available physical attribute that made sense was Impact damage. Firebats and wall traps are the only units in Starcraft that use Fire.|Treating Fire as concussive means the Factorio flamethrower will classify as the same damage type as the Firebat. The larger Factorio units typically have higher impact resistance than physical resistance, for example locomotives and tanks have 60% and 80% resistance respectively which is close to Starcraft's Large type relationship. Unfortunately biters/behemoths don't have these. Some structures have impact+fire resistance as well which doesn't quite match up with Starcraft but it's closer than not having the relationship.|
 |Normal|Physical, Laser, Electric|Most normal attacks include lasers, beams, and melee damage which can easily fall under laser, electric, and physical respectively.||
@@ -76,6 +76,21 @@ Granted independent size units will not take the correct damage as in Starcraft,
 
 ## Tiles and Scale
 The Factorio character is roughly the same proportions and graphically very similar to the Terran Civilian. In factorio the character takes about 1 full tile of space. The Civilian in Starcraft takes about half a tile. Using this as a reference, Starcraft units will use 2x the tiles. I.e. the mineral field is 2x1, in Factorio it should be 4x2, a pylon should be 4x4 tiles (larger than the electric mining drill), etc.
+
+|What|Stacraft Measure|Factorio Measure|
+|----|-----------------|----------------|
+|Tile|1 tile           | 2 tiles        |
+|Update/UPS/FPS|1 update         | 2.52 updates   |
+|Shield Regen|7/256 per tick | 25/2304 per tick |
+|Zerg Regen|4/256 per tick | 25/4032 per tick |
+|Energy Regen|8/256 per tick | 25/2016 per tick |
+|Shield Battery recharge | 1280/256 per tick | 125/63 per tick |
+|Shield Battery recharge energy drain|-640/256 per tick | -125/126 per tick |
+|Burning Terran Building|-20/256 per tick | -125/4032 per tick |
+|Medic Heal hp|200/256 per tick | 625/2016 per tick|
+|Medic Heal energy drain|-100/256 per tick | -625/4032 per tick|
+|Ghost cloak energy drain|-18/256 per tick | -25/896 per tick |
+|Wraith cloak energy drain|-21/256 per tick | -25/768 per tick |
 
 ## Unit States and Animations
 Factorio entities don't support masking overlays or playing specific frames. [LuaRendering](https://lua-api.factorio.com/latest/LuaRendering.html) does support sprites with specific animation offset but these are drawn above the specified layer, so they can't really be used for main graphics that other entities can walk behind or in front of.
