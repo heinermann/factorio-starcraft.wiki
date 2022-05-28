@@ -74,23 +74,25 @@ Granted independent size units will not take the correct damage as in Starcraft,
 |Carryable||Has an `item` and can go into the inventory.|
 |Unselectable|`selectable_in_game = false`||
 
-## Tiles and Scale
+## Time and Scale
 The Factorio character is roughly the same proportions and graphically very similar to the Terran Civilian. In factorio the character takes about 1 full tile of space. The Civilian in Starcraft takes about half a tile. Using this as a reference, Starcraft units will use 2x the tiles. I.e. the mineral field is 2x1, in Factorio it should be 4x2, a pylon should be 4x4 tiles (larger than the electric mining drill), etc.
 
-|What|Stacraft Measure|Factorio Measure|
-|----|-----------------|----------------|
-|Tile|1 tile           | 2 tiles        |
-|Update/UPS/FPS|1 update         | 2.52 updates   |
-|Shield Regen|7/256 per tick | 25/2304 per tick |
-|Zerg Regen|4/256 per tick | 25/4032 per tick |
-|Energy Regen|8/256 per tick | 25/2016 per tick |
-|Shield Battery recharge | 1280/256 per tick | 125/63 per tick |
-|Shield Battery recharge energy drain|-640/256 per tick | -125/126 per tick |
-|Burning Terran Building|-20/256 per tick | -125/4032 per tick |
-|Medic Heal hp|200/256 per tick | 625/2016 per tick|
-|Medic Heal energy drain|-100/256 per tick | -625/4032 per tick|
-|Ghost cloak energy drain|-18/256 per tick | -25/896 per tick |
-|Wraith cloak energy drain|-21/256 per tick | -25/768 per tick |
+Starcraft runs at 42ms/frame (1000/42 fps) while Factorio runs at 60ups (1000/60 ms/frame), one Starcraft update ends up being 2.52 Factorio updates.
+
+|What|Stacraft Measure|Factorio Measure|Notes|
+|----|-----------------|----------------|-|
+|Tile|1 tile           | 2 tiles        ||
+|Updates|1 update         | 2.52 updates   |Often rounding 2 frames to 5 because we cannot work well with fractional numbers.|
+|Shield Regen|7/256 per tick | 25/2304 per tick |1 shield every 92.16 updates.|
+|Zerg Regen|4/256 per tick | 25/4032 per tick |1 hp every 161.28 updates. |
+|Energy Regen|8/256 per tick | 25/2016 per tick |1 energy every 80.64 updates.|
+|Shield Battery recharge | 1280/256 per tick | 125/63 per tick |2 shields every 1.008 updates.|
+|Shield Battery recharge energy drain|-640/256 per tick | -125/126 per tick |1 energy every 1.008 updates.|
+|Burning Terran Building|-20/256 per tick | -125/4032 per tick |1 hp every 32.256 updates.|
+|Medic Heal hp|200/256 per tick | 625/2016 per tick|1 hp every 3.2256 updates.|
+|Medic Heal energy drain|-100/256 per tick | -625/4032 per tick|1 energy every 6.4512 updates.|
+|Ghost cloak energy drain|-18/256 per tick | -25/896 per tick |1 energy every 35.84 updates.|
+|Wraith cloak energy drain|-21/256 per tick | -25/768 per tick |1 energy every 30.72 updates.|
 
 ## Unit States and Animations
 Factorio entities don't support masking overlays or playing specific frames. [LuaRendering](https://lua-api.factorio.com/latest/LuaRendering.html) does support sprites with specific animation offset but these are drawn above the specified layer, so they can't really be used for main graphics that other entities can walk behind or in front of.
