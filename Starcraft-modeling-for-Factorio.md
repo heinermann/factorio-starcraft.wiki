@@ -82,6 +82,7 @@ StarCraft runs at 42ms/frame (1000/42 fps) while Factorio runs at 60ups (1000/60
 |What | StarCraft Measure |Factorio Measure |Notes|
 |----|-----------------|----------------|-|
 |Tile|1 tile           | 2 tiles        ||
+|Pixel|1 pixel         | 1/16 tile      |Unit of measure used most often in Starcraft.|
 |Updates|1 update         | 2.52 updates   |Often rounding 2 StarCraft updates to 5 Factorio updates because we cannot work well with fractional numbers.|
 |Shield Regen|7/256 per tick | 25/2304 per tick |1 shield every 92.16 updates.|
 |Zerg Regen|4/256 per tick | 25/4032 per tick |1 hp every 161.28 updates. |
